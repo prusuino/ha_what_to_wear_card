@@ -2,7 +2,7 @@
 
 # What to Wear Card
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/prusuino/ha_what_to_wear_card/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/v/release/prusuino/ha_what_to_wear_card)](https://github.com/prusuino/ha_what_to_wear_card/releases)
 [![Validate](https://github.com/prusuino/ha_what_to_wear_card/actions/workflows/validate.yml/badge.svg)](https://github.com/prusuino/ha_what_to_wear_card/actions/workflows/validate.yml)
 [![Tests](https://github.com/prusuino/ha_what_to_wear_card/actions/workflows/tests.yml/badge.svg)](https://github.com/prusuino/ha_what_to_wear_card/actions/workflows/tests.yml)
@@ -131,7 +131,7 @@ Provided **as-is, without any warranty**. The card gives a hint from a weather f
 
 ## License
 
-MIT – see [LICENSE](LICENSE). The drawings were made for this card and are covered by the same license.
+MIT – see [LICENSE](https://github.com/prusuino/ha_what_to_wear_card/blob/main/LICENSE). The drawings were made for this card and are covered by the same license.
 
 ## Related projects
 
