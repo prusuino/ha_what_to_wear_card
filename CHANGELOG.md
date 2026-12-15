@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-15
+
+- **README rewritten.** Short highlights at the top, the features as chapters of their own before the installation, then automations and troubleshooting. All links are full links, so they also work where the README is shown outside GitHub.
+- Nothing changes in how the card works.
+
 ## 1.1.0 — 2026-11-27
 
 - **New style: emoji.** A big round emoji head on the friendly body: it grins in the sun, frowns in the rain and shivers in the frost. Classic emoji yellow unless you choose a skin; hair, beards, glasses and headwear work as in the other styles.
