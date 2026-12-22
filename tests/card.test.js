@@ -3,7 +3,8 @@ import { test } from "node:test";
 
 globalThis.HTMLElement = class {};
 globalThis.window = globalThis;
-globalThis.customElements = { get: () => undefined, define: () => {} };
+const defined = {};
+globalThis.customElements = { get: () => undefined, define: (name, cls) => { defined[name] = cls; } };
 globalThis.console.info = () => {};
 const c = await import("../dist/what-to-wear-card.js");
 
@@ -60,6 +61,31 @@ test("the day changes", () => {
   assert.ok(keys(warmer).includes("milder"));
   const colder = c.recommend([22, 22, 21, 20, 18, 14, 11].map((t) => h("sunny", t)));
   assert.ok(keys(colder).includes("colder"));
+});
+
+test("a daily forecast counts with today's entry only", () => {
+  const card = new defined["what-to-wear-card"]();
+  card.setConfig({ entity: "weather.home", hours: 10 });
+  const at = (day, hour) => new Date(2026, 10, day, hour);
+  const day = (n, condition, temperature, templow) => ({ datetime: at(n, 0).toISOString(), condition, temperature, templow, wind_speed: 5 });
+  const state = { state: "cloudy", attributes: { temperature: 17, wind_speed: 5, temperature_unit: "°C", wind_speed_unit: "km/h", precipitation_unit: "mm" } };
+  card._forecast = { type: "daily", list: [day(23, "snowy", 0), day(24, "cloudy", 20, 4), day(25, "rainy", 12, 6)] };
+
+  const evening = card._hours(state, at(24, 18));
+  assert.ok(!evening.some((x) => x.wet || x.snow));
+  const o = c.recommend(evening);
+  assert.ok(!o.umbrella && o.top === "sweater"); // dressed for now ...
+  assert.ok(keys(o).includes("colder")); // ... and told about the cold night
+  assert.ok(!keys(c.recommend(card._hours(state, at(24, 9)))).includes("colder"));
+
+  assert.ok(c.recommend(card._hours(state, at(25, 9))).umbrella); // on the day itself it counts
+  assert.equal(card._hours(state, at(27, 9)).length, 1); // nothing for today: the weather right now
+
+  // the hourly and the twice-daily forecast look ahead over midnight as before
+  for (const [type, hour] of [["hourly", 23], ["twice_daily", 20]]) {
+    card._forecast = { type, list: [{ datetime: at(25, 2).toISOString(), condition: "rainy", temperature: 8, wind_speed: 5 }] };
+    assert.equal(card._hours(state, at(24, hour)).length, 2, type);
+  }
 });
 
 test("sun, storm, no data", () => {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 — 2026-12-22
+
+- **Fixed: with a weather entity that only has a daily forecast, tomorrow's rain put today's figure under an umbrella.** Only today's entry counts now, and a cold night ahead is mentioned.
+
 ## 1.1.1 — 2026-12-15
 
 - **README rewritten.** Short highlights at the top, the features as chapters of their own before the installation, then automations and troubleshooting. All links are full links, so they also work where the README is shown outside GitHub.

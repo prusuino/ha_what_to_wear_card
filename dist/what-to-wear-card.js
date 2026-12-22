@@ -34,7 +34,7 @@
  *     later: [-1, 0, 1]        # temperatures of the coming hours
  *     later_condition: cloudy
  */
-const VERSION = "1.1.1";
+const VERSION = "1.1.2";
 
 const SKIN = { porcelain: "#FBE4D5", fair: "#F6D0B3", light: "#EEBD97", medium: "#DDA577", olive: "#C8935F", tan: "#AE7748", brown: "#8B5834", deep: "#67401F", ebony: "#482A1A", yellow: "#FFC83D" };
 const HAIR = { black: "#26201E", dark_brown: "#4A2E1F", brown: "#7A4B2A", light_brown: "#A5744A", blond: "#D9A94E", platinum: "#EBDDB8", red: "#B5522B", auburn: "#7E3022", grey: "#9AA0A6", white: "#E9ECEE", blue: "#3F78C9", pink: "#E07AA8" };
@@ -128,7 +128,7 @@ function recommend(hours, sense = 0) {
   const known = hours.filter((h) => h.feels !== null);
   if (!known.length) return null;
   // dressed for the coldest of the next three hours, warned about the rest
-  const soon = known.slice(0, 4);
+  const soon = known.slice(0, 4).filter((h) => !h.later);
   const t = Math.min(...soon.map((h) => h.feels)) + sense;
   const low = known.reduce((a, h) => (h.feels < a.feels ? h : a));
   const high = known.reduce((a, h) => (h.feels > a.feels ? h : a));
@@ -178,7 +178,7 @@ function recommend(hours, sense = 0) {
   if (wet && !snow && Math.min(...soon.map((h) => (h.temperature === null ? 99 : h.temperature))) <= 0.5) tips.push({ key: "ice" });
   if (o.sunhat) tips.push({ key: "sun" });
   const first = known[0].feels;
-  if (t >= 8 && first - low.feels >= 6 && known.indexOf(low) > 3) tips.push({ key: "colder", value: low.temperature });
+  if (t >= 8 && first - low.feels >= 6 && (low.later || known.indexOf(low) > 3)) tips.push({ key: "colder", value: low.temperature });
   else if (t < 20 && high.feels + sense - t >= 7) tips.push({ key: "milder", value: high.temperature });
   o.tips = tips.slice(0, 3);
   return o;
@@ -1039,9 +1039,14 @@ class WhatToWearCard extends HTMLElement {
       const time = new Date(item.datetime).getTime();
       if (f.type === "hourly") {
         if (time > now.getTime() - 1800000 && time <= end) list.push(hourOf(item, units));
-      } else if (time <= end && time > now.getTime() - (f.type === "daily" ? 24 : 12) * 3600000) {
-        const day = hourOf(item, units);
-        list.push(day);
+      } else if (f.type === "daily") {
+        if (new Date(time).toDateString() !== now.toDateString()) continue;
+        list.push(hourOf(item, units));
+        // the low of the day is news once the hours ahead reach into the night
+        if (num(item.templow) !== null && new Date(end).toDateString() !== now.toDateString())
+          list.push({ ...hourOf({ ...item, temperature: item.templow, apparent_temperature: null }, units), later: true });
+      } else if (time <= end && time > now.getTime() - 12 * 3600000) {
+        list.push(hourOf(item, units));
       }
     }
     return list;

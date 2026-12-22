@@ -53,7 +53,7 @@ Behind the person the scene moves with the weather: sun, stars, clouds, fog, rai
 - **What it feels like** is the weather entity's own value for the hours that have one, otherwise it is calculated: wind chill up to 10 °C, the heat index from 27 °C and 40 % humidity.
 - **Rain** counts when the condition says so, or from 0.3 mm in an hour with a chance of at least 40 %. Between 8 and 20 °C it takes a raincoat and rubber boots. From 30 km/h of wind (gusts of 50) or in a thunderstorm the hood replaces the umbrella.
 - **Snow** takes snow trousers, boots, a hat and gloves.
-- The card uses the **hourly** forecast when the entity has one, otherwise the twice-daily or daily one, which says less about the next hours.
+- The card uses the **hourly** forecast when the entity has one, otherwise the twice-daily or daily one, which says less about the next hours. Of a daily forecast only today's entry counts.
 - It is a drawing, not a safety advice: in severe weather, follow the official warnings.
 
 ## Installation
